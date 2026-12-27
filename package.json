@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/build.mjs && node scripts/add-contact-page.mjs",
+    "build": "node scripts/build.mjs && node scripts/add-contact-page.mjs && node scripts/build-blog.mjs",
     "deploy": "npm run build && npx wrangler deploy"
   },
   "devDependencies": {
