@@ -328,4 +328,13 @@ if (process.env.CE_BLOG_FOOTER_LINK !== "0") {
   for (const f of walk(DIST)) if (addBlogFooter(f)) footers++;
 }
 
+// Content engine: copy blog hero images into dist (some site builds only copy named public files).
+for (const srcDir of ["public/images/blog", "src/images/blog"]) {
+  const from = path.join(ROOT, srcDir);
+  if (!fs.existsSync(from)) continue;
+  const to = path.join(DIST, "images", "blog");
+  fs.mkdirSync(to, { recursive: true });
+  fs.cpSync(from, to, { recursive: true });
+}
+
 console.log(`[build-blog] ${DOMAIN}: rendered /blog + ${sorted.length} post(s) (${DIR_STYLE ? "directory" : "flat"} output, template ${path.relative(ROOT, templatePath)}), sitemap +${added}, footer links ${footers}`);
